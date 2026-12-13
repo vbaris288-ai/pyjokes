@@ -306,8 +306,20 @@ chuck = [
     "Q: What is Chuck Norris's favorite Javascript framework? A: Knockout.js.",
 ]
 
+student = [
+    "A student asked the professor for an extension. The professor said 'Sure', and added .py to the end of the assignment.",
+    "My thesis has three parts: the introduction, the conclusion, and 400 commits titled 'fix'.",
+    "Why did the student bring a ladder to the lecture? Because the course had a steep learning curve.",
+    "The deadline was at midnight, so I started at 23:58. Unfortunately my Docker image took three minutes to build.",
+    "A student's code worked on the first try. The professor immediately opened a plagiarism investigation.",
+    "Group project: one person writes the code, one writes the report, and two discover git blame.",
+    "I asked the lab assistant why my program was slow. He said: 'It is not slow, it is waiting for your motivation to load.'",
+    "There are 10 types of students: those who read the assignment and those who read the grading criteria.",
+]
+
 jokes_en = {
     "neutral": neutral,
     "chuck": chuck,
-    "all": neutral + chuck,
+    "student": student,
+    "all": neutral + chuck + student,
 }

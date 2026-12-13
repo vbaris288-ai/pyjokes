@@ -39,7 +39,7 @@ all_jokes = {
 LANGUAGES = Literal[
     "cs", "de", "en", "es", "eu", "fr", "gl", "hu", "it", "lt", "pl", "ru", "sv", "tr"
 ]
-CATEGORIES = Literal["neutral", "chuck", "all"]
+CATEGORIES = Literal["neutral", "chuck", "student", "all"]
 
 LANGUAGE_VALUES = set(get_args(LANGUAGES))
 CATEGORY_VALUES = set(get_args(CATEGORIES))
@@ -66,6 +66,17 @@ def get_joke(language: LANGUAGES = "en", category: CATEGORIES = "neutral") -> st
     """
     jokes = get_jokes(language, category)
     return random.choice(jokes)
+
+
+def search_jokes(keyword: str, language: LANGUAGES = "en", category: CATEGORIES = "all") -> list[str]:
+    """
+    Return every joke in the given language and category that contains the
+    keyword (case-insensitive). Raises ValueError for an empty keyword.
+    """
+    if not isinstance(keyword, str) or not keyword.strip():
+        raise ValueError("keyword must be a non-empty string")
+    needle = keyword.strip().casefold()
+    return [joke for joke in get_jokes(language, category) if needle in joke.casefold()]
 
 
 def forever(
